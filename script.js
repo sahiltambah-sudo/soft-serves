@@ -1,8 +1,7 @@
 {
-  // Inquiries are emailed here.
-  // The first inquiry makes FormSubmit send a confirmation email to this address; click the link in it once.
-  // That email also gives a random code you can put here instead, so the address is not visible in the page.
-  const SEND_TO = 'softservesgoa@gmail.com';
+  // Web3Forms access key (web3forms.com). Inquiries go to the email address the key was created with.
+  // The key is meant to be public. While it is empty, the form does not send.
+  const FORM_KEY = '18902c2a-5465-43da-aa91-f805381bed4d';
 
   // The 40 flavours from the Soft Serves menu card: name and swirl colour.
   const MENU = {
@@ -91,12 +90,12 @@
     $('status').scrollIntoView({ block: 'nearest' });
   };
 
-  // With no address set, the page is a design preview: the form works but nothing is sent.
-  if (!SEND_TO) $('note').textContent = 'Design preview: this form does not send yet.';
+  // With no key set, the page is a design preview: the form works but nothing is sent.
+  if (!FORM_KEY) $('note').textContent = 'Design preview: this form does not send yet.';
 
   $('form').addEventListener('submit', async e => {
     e.preventDefault();
-    if (!SEND_TO) {
+    if (!FORM_KEY) {
       say('This is a design preview, so nothing was sent. On the live website, this button sends your inquiry to Soft Serves.', true);
       return;
     }
@@ -122,10 +121,10 @@
     const stop = new AbortController();
     const timer = setTimeout(() => stop.abort(), 20000);
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${SEND_TO}`, {
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...details, _subject: subject, _template: 'table', _honey: d._honey }),
+        body: JSON.stringify({ access_key: FORM_KEY, subject, from_name: 'Soft Serves website', botcheck: d._honey, ...details }),
         signal: stop.signal,
       });
       const reply = await res.json();
@@ -136,8 +135,6 @@
       console.warn('Inquiry not sent:', err.message);
       const text = Object.entries(details).map(([k, v]) => `${k === 'email' ? 'Email' : k}: ${v}`).join('\n');
       $('f-msg').value = text;
-      $('mail').href = SEND_TO.includes('@') ? `mailto:${SEND_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}` : '#book';
-      $('mail').hidden = !SEND_TO.includes('@');
       $('result').hidden = false;
       say('We could not confirm that your inquiry was sent. Your details are saved below, so you can send them another way.', false);
     } finally {
