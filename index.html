@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soft Serves | Live soft serve counter for events in Goa</title>
+<meta name="description" content="Soft Serves brings a live soft serve ice cream counter to birthdays, weddings, schools and corporate events in Goa. Choose from 40 flavours, twist two or keep it single.">
+<meta name="claude:search" content="Website design for Soft Serves, a live soft serve ice cream counter for events in Goa. Visitors pick two flavours or one from 40, see the cone change colour, and write a booking message. Pink and cream ice cream shop landing page with realistic cones and glass buttons.">
+<meta name="theme-color" content="#d03f7f">
+<meta property="og:title" content="Soft Serves: live soft serve for events in Goa">
+<meta property="og:description" content="40 flavours, a real softy machine and fresh swirls for your guests.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Mr+Dafoe&family=Oswald:wght@600&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"IceCreamShop","name":"Soft Serves","description":"Live soft serve ice cream counter for events in Goa","areaServed":"Goa, India","address":{"@type":"PostalAddress","streetAddress":"M Menezes Rd, near Loyola High School, Comba","addressLocality":"Margao","addressRegion":"Goa","postalCode":"403601","addressCountry":"IN"},"sameAs":["https://www.instagram.com/soft_servess/"]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="ic" viewBox="0 0 24 24"><path d="M7 11h10l-5 11zM6 10a6 6 0 0 1 12 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header>
+  <a class="logo" href="#top"><svg aria-hidden="true"><use href="#ic"/></svg>Soft Serves</a>
+  <nav aria-label="Main">
+    <a href="#top">Home</a>
+    <a href="#flavours">Flavours</a>
+    <a href="#events">Events</a>
+    <a href="#parties">Parties</a>
+    <a href="#visit">Contact</a>
+  </nav>
+  <a class="btn" href="#book">Book now</a>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="hero-copy">
+      <p class="script">Swirls of joy,</p>
+      <h1>Made live <span>at your party</span></h1>
+      <p>We bring the cart and the softy machine, then swirl fresh soft serve for your guests. Birthdays, weddings, schools and corporate events in Goa.</p>
+      <p class="actions">
+        <a class="btn" href="#flavours">Explore flavours <svg aria-hidden="true"><use href="#ic"/></svg></a>
+        <a class="btn ghost" href="#book">Book now <svg aria-hidden="true"><use href="#ic"/></svg></a>
+      </p>
+      <ul class="badges">
+        <li><svg aria-hidden="true"><use href="#ic"/></svg>40 flavours<br>to choose from</li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8c5-6 11 6 16 0M4 16c5-6 11 6 16 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Twist of two<br>or single</li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10h16l-2-6H6zM6 10v10h12V10M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Served live<br>from our cart</li>
+      </ul>
+    </div>
+    <img class="hero-pic" src="img/hero.webp" width="1698" height="926" fetchpriority="high" alt="Pistachio, strawberry and mango soft serve cones in a splash of milk, with strawberries, mango cubes and pistachios">
+    <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20C90 0 130 60 240 56S420 84 560 62S780 88 920 60S1180 76 1290 50S1400 30 1440 40V91H0Z" fill="#fffaf3"/></svg>
+  </section>
+
+  <section class="signature">
+    <div class="head">
+      <div><p class="script">Taste the magic</p><h2>Swirls to start with</h2></div>
+      <a class="btn ghost" href="#flavours">View all 40 flavours <svg aria-hidden="true"><use href="#ic"/></svg></a>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="picker" id="flavours">
+    <div class="head">
+      <div><p class="script">Your swirl, your way</p><h2>Choose your flavours</h2></div>
+    </div>
+    <div class="pick">
+      <aside>
+        <div class="mode" role="radiogroup" aria-label="How many flavours">
+          <label><input type="radio" name="mode" id="m-two" value="2" checked><span>Two flavours</span></label>
+          <label><input type="radio" name="mode" id="m-one" value="1"><span>One flavour</span></label>
+        </div>
+        <div class="shot"><div class="cone" id="swirl"><img src="img/hand-cone.webp" width="630" height="1488" alt=""><i class="ta"></i><i class="tb"></i></div></div>
+        <div class="slots" id="slots"></div>
+        <p class="hint" id="hint" role="status"></p>
+        <a class="btn full" href="#book">Book this swirl</a>
+      </aside>
+      <div id="groups"></div>
+    </div>
+  </section>
+
+  <section class="gallery" aria-labelledby="g-h">
+    <div class="head"><div><p class="script">Swirl inspiration</p><h2 id="g-h">Which one is yours?</h2></div></div>
+    <div class="strip" tabindex="0" role="group" aria-label="Soft serve photos, scroll sideways for more">
+      <img src="img/pink.jpg" width="600" height="760" loading="lazy" alt="Pink and white soft serve swirl in a waffle cone">
+      <img src="img/brown.jpg" width="600" height="760" loading="lazy" alt="Chocolate and vanilla twist held in front of green leaves">
+      <img src="img/pair.jpg" width="600" height="760" loading="lazy" alt="Two friends holding a red cone and a vanilla cone">
+      <img src="img/green.jpg" width="600" height="760" loading="lazy" alt="Green and pink soft serve twist in a cone">
+      <img src="img/choc.jpg" width="600" height="760" loading="lazy" alt="Dark chocolate soft serve in a cone">
+      <img src="img/twist.jpg" width="600" height="760" loading="lazy" alt="Tall two-colour soft serve twist">
+    </div>
+  </section>
+
+  <section class="duo" id="events">
+    <div class="story">
+      <div>
+        <p class="script">At your event</p>
+        <h2>The cart comes <span>to your party</span></h2>
+        <p>A white cart with a canopy, a working softy machine and jars of toppings. It sits beside your decor while guests watch their swirl being made.</p>
+        <p class="kinds">Birthdays, weddings and mehendi nights, schools, corporate days.</p>
+        <a class="btn" href="#book">Plan my event <svg aria-hidden="true"><use href="#ic"/></svg></a>
+      </div>
+      <img class="pic" src="img/machine.jpg" width="1000" height="900" loading="lazy" alt="Fresh soft serve being swirled into a cone from a softy machine">
+    </div>
+    <div class="offer">
+      <div>
+        <p class="script">Twist or single</p>
+        <h2>Pick two <span>or just one</span></h2>
+        <p>Swirl two flavours together, or keep it to a single favourite.</p>
+        <a class="btn" href="#flavours">Pick now</a>
+      </div>
+      <div class="cone" style="--a:#7a4327;--b:#fff3d6"><img src="img/hand-cone.webp" width="630" height="1488" alt=""><i class="ta"></i><i class="tb"></i></div>
+    </div>
+  </section>
+
+  <section class="parties" id="parties">
+    <div class="head"><div><p class="script pink">Happy customers</p><h2>Parties we have served</h2></div></div>
+    <div class="party">
+      <a href="https://www.instagram.com/p/DUYMTRwjBcf/"><b>First birthday</b><span>A castle backdrop, a live entertainer and cones for everyone.</span><em>See it on Instagram</em></a>
+      <a href="https://www.instagram.com/p/DXoQwdlEXah/"><b>Mehendi night</b><span>Marigolds, henna and soft serve for the family.</span><em>See it on Instagram</em></a>
+      <a href="https://www.instagram.com/p/DTSXwy2kXRV/"><b>Balloon garden party</b><span>Our cart under a balloon arch, serving caramel and vanilla.</span><em>See it on Instagram</em></a>
+      <img class="deco" src="img/mango-cone.webp" width="500" height="854" loading="lazy" alt="">
+    </div>
+  </section>
+
+  <section class="book" id="book">
+    <div>
+      <p class="script">Save your date</p>
+      <h2>Book the counter</h2>
+      <p>Tell us about your event and we will reply with availability and a price.</p>
+      <div class="chosen"><div class="shot"><div class="cone" id="swirl2"><img src="img/hand-cone.webp" width="630" height="1488" alt=""><i class="ta"></i><i class="tb"></i></div></div><p>Your swirl<strong id="chosen"></strong><a href="#flavours">Change flavours</a></p></div>
+    </div>
+    <form id="form">
+      <label for="f-name">Your name<input id="f-name" name="name" autocomplete="name" required></label>
+      <label for="f-phone">Phone or WhatsApp<input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+\-\s\(\)]{8,20}" title="Enter a phone number we can reach you on" required></label>
+      <label for="f-email">Email (optional)<input id="f-email" name="email" type="email" autocomplete="email"></label>
+      <label for="f-type">Event<select id="f-type" name="type"><option>Birthday</option><option>Wedding or mehendi</option><option>School event</option><option>Corporate event</option><option>Something else</option></select></label>
+      <label for="f-date">Date<input id="f-date" name="date" type="date" required></label>
+      <label for="f-guests">Guests (roughly)<input id="f-guests" name="guests" type="number" min="1" inputmode="numeric" required></label>
+      <label class="wide" for="f-place">Venue or town<input id="f-place" name="place" required></label>
+      <label class="wide check" for="f-later"><input id="f-later" name="later" type="checkbox">I will decide the flavours later</label>
+      <label class="trap" aria-hidden="true">Leave this empty<input name="_honey" tabindex="-1" autocomplete="off"></label>
+      <button class="btn wide" id="submit" type="submit">Send inquiry</button>
+      <p class="note wide" id="note">Your details are emailed to Soft Serves through FormSubmit.</p>
+      <p class="status wide" id="status" role="status" tabindex="-1" hidden></p>
+      <div class="result wide" id="result" hidden>
+        <label for="f-msg">Your inquiry<textarea id="f-msg" rows="14" readonly></textarea></label>
+        <p class="actions"><a class="btn" id="mail" href="#book">Send from my email app</a><a class="btn ghost" href="https://ig.me/m/soft_servess" target="_blank" rel="noopener">Message on Instagram</a></p>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer id="visit">
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20C90 0 130 60 240 56S420 84 560 62S780 88 920 60S1180 76 1290 40S1400 10 1440 20V91H0Z" fill="#c93a78"/></svg>
+  <div class="foot">
+    <div><p class="logo"><svg aria-hidden="true"><use href="#ic"/></svg>Soft Serves</p><p>Cooler moments. Sweeter smiles.</p><p class="credit">Cone and machine photos are stock images from Unsplash and Pexels.</p></div>
+    <div><h3>Quick links</h3><a href="#flavours">Flavours</a><a href="#events">Events</a><a href="#parties">Parties</a><a href="#book">Book now</a></div>
+    <div><h3>Just want a cone?</h3><p>Softy counter at Reliance Enterprises (Chandu's), M Menezes Rd, near Loyola High School, Comba, Margao, Goa 403601</p><a href="https://maps.app.goo.gl/FBaMTM1WJX6ovucCA">Get directions</a></div>
+    <div><h3>Say hello</h3><a href="https://www.instagram.com/soft_servess/">Instagram @soft_servess</a><a href="https://ig.me/m/soft_servess">Send us a message</a></div>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
