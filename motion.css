@@ -1,0 +1,97 @@
+/* All movement on the site. Remove this file and motion.js to switch it off.
+   Visitors whose device asks for reduced motion get none of it. */
+.curtain, .ring, .bar { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 1. Page transition: a pink wave lifts on load and sweeps past on menu jumps. */
+  .curtain {
+    position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; pointer-events: none; visibility: hidden;
+    background: #d83274; color: #fff; translate: 0 -125%; animation: lift .95s cubic-bezier(.7, 0, .2, 1);
+  }
+  .curtain::before, .curtain::after {
+    content: ""; position: absolute; left: 0; width: 100%; height: 60px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V22C1340 60 1250 20 1120 34S900 60 760 34S520 14 380 38S130 58 0 24Z' fill='%23d83274'/%3E%3C/svg%3E") 0 0 / 100% 100%;
+  }
+  .curtain::before { bottom: calc(100% - 1px); scale: 1 -1; }
+  .curtain::after { top: calc(100% - 1px); }
+  .curtain svg { width: 76px; height: 76px; animation: wobble .9s ease-in-out; }
+  @keyframes lift { 0%, 28% { translate: 0 0; visibility: visible; } to { translate: 0 -125%; visibility: visible; } }
+  @keyframes wobble { 25% { rotate: -12deg; } 60% { rotate: 10deg; } }
+
+  .hero-copy > * { animation: rise .8s cubic-bezier(.2, .8, .2, 1) backwards .45s; }
+  .hero-copy > :nth-child(2) { animation-delay: .53s; }
+  .hero-copy > :nth-child(3) { animation-delay: .63s; }
+  .hero-copy > :nth-child(4) { animation-delay: .73s; }
+  .hero-copy > :nth-child(5) { animation-delay: .83s; }
+  .hero-pic { animation: settle 1.3s cubic-bezier(.2, .8, .2, 1) backwards .3s; }
+  @keyframes rise { from { opacity: 0; translate: 0 34px; } }
+  @keyframes settle { from { scale: 1.09; } }
+
+  /* 2. Scroll animation: motion.js reveals these as they come into view. */
+  .wait { opacity: 0; }
+  .bar { position: absolute; left: 0; bottom: 0; display: block; width: 100%; height: 3px; background: var(--pink); transform-origin: 0 0; scale: var(--p, 0) 1; }
+
+  /* 3. Section transitions, tied to the scroll position where the browser supports it. */
+  @supports (animation-timeline: view()) {
+    .hero .wave { transform-origin: bottom; animation: swell linear both; animation-timeline: scroll(root); animation-range: 0 600px; }
+    .book { animation: open linear both; animation-timeline: view(); animation-range: entry 0% entry 75%; }
+    .pic { animation: pan linear both; animation-timeline: view(); }
+    .deco { animation: lean linear both; animation-timeline: view(); }
+    @media (min-width: 1181px) {
+      .hero-copy { animation: drift linear both; --y: 70px; animation-timeline: scroll(root); animation-range: 0 700px; }
+      .hero-pic { animation: settle 1.3s cubic-bezier(.2, .8, .2, 1) backwards .3s, drift linear both; --y: 46px; animation-timeline: auto, scroll(root); animation-range: normal, 0 700px; }
+      .strip img { --y: -16px; animation: drift linear both; animation-timeline: view(); }
+      .strip img:nth-child(even) { --y: 16px; }
+    }
+  }
+  @keyframes swell { to { transform: scaleY(1.7); } }
+  @keyframes open { from { clip-path: inset(0 7% 0 7% round 48px 48px 0 0); } to { clip-path: inset(0 0 0 0 round 0 0 0 0); } }
+  @keyframes pan { from { object-position: 50% 10%; } to { object-position: 50% 90%; } }
+  @keyframes lean { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+  @keyframes drift { to { transform: translateY(var(--y)); } }
+
+  /* 4. Cursor: a ring follows the pointer and takes the colour of the flavour under it. */
+  @media (hover: hover) and (pointer: fine) {
+    .ring {
+      position: fixed; left: -17px; top: -17px; z-index: 19; display: block; width: 34px; height: 34px; border-radius: 50%; pointer-events: none; opacity: 0;
+      border: 2px solid var(--pink); box-shadow: 0 0 0 1.5px #ffffffb3; transition: scale .25s, opacity .25s, background-color .25s;
+    }
+    .ring.on { opacity: 1; }
+    .ring.over { scale: 1.5; }
+    .ring.tint { background-color: color-mix(in srgb, var(--c) 45%, #0000); }
+    .btn::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .25s; background: radial-gradient(70px circle at var(--mx, 50%) var(--my, 50%), #ffffff8c, #fff0); }
+    .btn:hover::after { opacity: 1; }
+    .cards button:hover, .party a:hover { transform: perspective(700px) translateY(-6px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); box-shadow: 0 20px 34px -22px #7d0f3d99; }
+    .cards button:hover .cone { scale: 1.06; }
+    .strip img:hover { scale: 1.04; }
+    .chips button:hover { translate: 0 -2px; }
+    .chips button:hover .dot { scale: 1.2; }
+    .btn:hover svg { animation: wobble .5s ease-in-out; }
+  }
+
+  /* 5. Micro interactions. */
+  .btn { position: relative; transition: transform .2s, background-color .2s, translate .25s ease-out, scale .15s; }
+  .btn:active, .chips button:active, .cards button:active { scale: .96; }
+  .chips button { transition: translate .2s, scale .15s, background-color .2s, border-color .2s; }
+  .dot, .strip img, .cards .cone { transition: scale .3s cubic-bezier(.3, 1.6, .5, 1); }
+  .cards button, .party a { transition: transform .18s ease-out, box-shadow .25s, border-color .2s, scale .15s; }
+  nav a { background: linear-gradient(var(--pink), var(--pink)) 0 calc(100% - 6px) / 0 2px no-repeat; transition: background-size .3s, color .2s; }
+  nav a:hover, nav a[aria-current] { background-size: 100% 2px; }
+  input, select { transition: border-color .2s, box-shadow .2s; }
+  form :is(input, select):focus { border-color: var(--pink); box-shadow: 0 0 0 4px #d03f7f26; }
+  .check input { transition: scale .2s; }
+  .check input:active { scale: .85; }
+  .status:not([hidden]) { animation: rise .45s cubic-bezier(.2, .8, .2, 1); }
+  #submit:disabled::before { content: ""; width: 16px; height: 16px; border: 2px solid #ffffff73; border-top-color: #fff; border-radius: 50%; animation: spin .8s linear infinite; }
+  @keyframes spin { to { rotate: 1turn; } }
+  @supports selector(:has(*)) {
+    .mode { position: relative; }
+    .mode::before { content: ""; position: absolute; left: 4px; top: 4px; bottom: 4px; width: calc(50% - 4px); border-radius: 99px; background: var(--pink); transition: translate .35s cubic-bezier(.3, 1.3, .5, 1); }
+    .mode:has(#m-one:checked)::before { translate: 100% 0; }
+    .mode input:checked + span { background: none; }
+    .mode span { transition: color .25s; }
+  }
+  .sprinkle { position: fixed; z-index: 18; width: 5px; height: 14px; border-radius: 9px; pointer-events: none; }
+}
+nav a[aria-current] { color: var(--pink); }
+@media print { .wait { opacity: 1; } .curtain, .ring { display: none; } }
