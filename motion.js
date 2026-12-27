@@ -96,55 +96,6 @@
     }, { rootMargin: '0px 0px -10% 0px' });
     groups.forEach((_, box) => seen.observe(box));
 
-    // Cursor: ring, magnetic buttons and tilting cards, for mouse users only.
-    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      const ring = add('ring', document.body);
-      let x = 0, y = 0, rx = 0, ry = 0, running = false;
-      const follow = () => {
-        rx += (x - rx) * .2;
-        ry += (y - ry) * .2;
-        ring.style.translate = `${rx}px ${ry}px`;
-        running = Math.abs(x - rx) + Math.abs(y - ry) > .2;
-        if (running) requestAnimationFrame(follow);
-      };
-      const reset = el => {
-        el.style.translate = '';
-        for (const v of ['--rx', '--ry']) el.style.removeProperty(v);
-      };
-      let held = null;
-      document.addEventListener('pointermove', e => {
-        if (e.pointerType !== 'mouse') return;
-        ({ clientX: x, clientY: y } = e);
-        if (!ring.classList.contains('on')) { rx = x; ry = y; ring.classList.add('on'); }
-        if (!running) { running = true; requestAnimationFrame(follow); }
-
-        const chip = e.target.closest('.chips button');
-        ring.classList.toggle('over', !!e.target.closest('a, button, label, select, input'));
-        ring.classList.toggle('tint', !!chip);
-        if (chip) ring.style.setProperty('--c', chip.style.getPropertyValue('--c'));
-
-        const el = e.target.closest('.btn, .cards button, .party a');
-        if (held && held !== el) reset(held);
-        held = el;
-        if (!el) return;
-        const r = el.getBoundingClientRect();
-        const px = (x - r.left) / r.width, py = (y - r.top) / r.height;
-        if (el.matches('.btn')) {
-          el.style.setProperty('--mx', `${px * 100}%`);
-          el.style.setProperty('--my', `${py * 100}%`);
-          el.style.translate = `${(px - .5) * 10}px ${(py - .5) * 8}px`;
-        } else {
-          el.style.setProperty('--rx', `${(.5 - py) * 9}deg`);
-          el.style.setProperty('--ry', `${(px - .5) * 9}deg`);
-        }
-      });
-      document.documentElement.addEventListener('pointerleave', () => {
-        ring.classList.remove('on');
-        if (held) reset(held);
-        held = null;
-      });
-    }
-
     // Micro interactions: sprinkles, and a squish when the cone changes flavour.
     const burst = (el, colours, count) => {
       const r = el.getBoundingClientRect();

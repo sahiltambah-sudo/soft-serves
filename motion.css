@@ -1,6 +1,6 @@
 /* All movement on the site. Remove this file and motion.js to switch it off.
    Visitors whose device asks for reduced motion get none of it. */
-.curtain, .ring, .bar { display: none; }
+.curtain, .bar { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
   /* 1. Page transition: a pink wave lifts on load and sweeps past on menu jumps. */
@@ -50,27 +50,16 @@
   @keyframes lean { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
   @keyframes drift { to { transform: translateY(var(--y)); } }
 
-  /* 4. Cursor: a ring follows the pointer and takes the colour of the flavour under it. */
+  /* 4. Micro interactions. */
   @media (hover: hover) and (pointer: fine) {
-    .ring {
-      position: fixed; left: -17px; top: -17px; z-index: 19; display: block; width: 34px; height: 34px; border-radius: 50%; pointer-events: none; opacity: 0;
-      border: 2px solid var(--pink); box-shadow: 0 0 0 1.5px #ffffffb3; transition: scale .25s, opacity .25s, background-color .25s;
-    }
-    .ring.on { opacity: 1; }
-    .ring.over { scale: 1.5; }
-    .ring.tint { background-color: color-mix(in srgb, var(--c) 45%, #0000); }
-    .btn::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .25s; background: radial-gradient(70px circle at var(--mx, 50%) var(--my, 50%), #ffffff8c, #fff0); }
-    .btn:hover::after { opacity: 1; }
-    .cards button:hover, .party a:hover { transform: perspective(700px) translateY(-6px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); box-shadow: 0 20px 34px -22px #7d0f3d99; }
+    .cards button:hover, .party a:hover { transform: translateY(-4px); box-shadow: 0 20px 34px -22px #7d0f3d99; }
     .cards button:hover .cone { scale: 1.06; }
     .strip img:hover { scale: 1.04; }
     .chips button:hover { translate: 0 -2px; }
     .chips button:hover .dot { scale: 1.2; }
     .btn:hover svg { animation: wobble .5s ease-in-out; }
   }
-
-  /* 5. Micro interactions. */
-  .btn { position: relative; transition: transform .2s, background-color .2s, translate .25s ease-out, scale .15s; }
+  .btn { transition: transform .2s, background-color .2s, scale .15s; }
   .btn:active, .chips button:active, .cards button:active { scale: .96; }
   .chips button { transition: translate .2s, scale .15s, background-color .2s, border-color .2s; }
   .dot, .strip img, .cards .cone { transition: scale .3s cubic-bezier(.3, 1.6, .5, 1); }
@@ -94,4 +83,4 @@
   .sprinkle { position: fixed; z-index: 18; width: 5px; height: 14px; border-radius: 9px; pointer-events: none; }
 }
 nav a[aria-current] { color: var(--pink); }
-@media print { .wait { opacity: 1; } .curtain, .ring { display: none; } }
+@media print { .wait { opacity: 1; } .curtain { display: none; } }
