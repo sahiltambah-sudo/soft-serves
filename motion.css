@@ -52,14 +52,16 @@
 
   /* 4. Micro interactions. */
   @media (hover: hover) and (pointer: fine) {
-    .cards button:hover, .party a:hover { transform: translateY(-4px); box-shadow: 0 20px 34px -22px #7d0f3d99; }
+    .btn::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .25s; background: radial-gradient(70px circle at var(--mx, 50%) var(--my, 50%), #ffffff8c, #fff0); }
+    .btn:hover::after { opacity: 1; }
+    .cards button:hover, .party a:hover { transform: perspective(700px) translateY(-6px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); box-shadow: 0 20px 34px -22px #7d0f3d99; }
     .cards button:hover .cone { scale: 1.06; }
     .strip img:hover { scale: 1.04; }
     .chips button:hover { translate: 0 -2px; }
     .chips button:hover .dot { scale: 1.2; }
     .btn:hover svg { animation: wobble .5s ease-in-out; }
   }
-  .btn { transition: transform .2s, background-color .2s, scale .15s; }
+  .btn { position: relative; transition: transform .2s, background-color .2s, translate .25s ease-out, scale .15s; }
   .btn:active, .chips button:active, .cards button:active { scale: .96; }
   .chips button { transition: translate .2s, scale .15s, background-color .2s, border-color .2s; }
   .dot, .strip img, .cards .cone { transition: scale .3s cubic-bezier(.3, 1.6, .5, 1); }

@@ -96,6 +96,35 @@
     }, { rootMargin: '0px 0px -10% 0px' });
     groups.forEach((_, box) => seen.observe(box));
 
+    // Buttons lean towards the cursor and cards tilt, for mouse users only.
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      let held = null;
+      const reset = () => {
+        if (!held) return;
+        held.style.translate = '';
+        for (const v of ['--rx', '--ry']) held.style.removeProperty(v);
+        held = null;
+      };
+      document.addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse') return;
+        const el = e.target.closest('.btn, .cards button, .party a');
+        if (held !== el) reset();
+        held = el;
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        if (el.matches('.btn')) {
+          el.style.setProperty('--mx', `${px * 100}%`);
+          el.style.setProperty('--my', `${py * 100}%`);
+          el.style.translate = `${(px - .5) * 10}px ${(py - .5) * 8}px`;
+        } else {
+          el.style.setProperty('--rx', `${(.5 - py) * 9}deg`);
+          el.style.setProperty('--ry', `${(px - .5) * 9}deg`);
+        }
+      });
+      document.documentElement.addEventListener('pointerleave', reset);
+    }
+
     // Micro interactions: sprinkles, and a squish when the cone changes flavour.
     const burst = (el, colours, count) => {
       const r = el.getBoundingClientRect();
