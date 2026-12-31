@@ -3,18 +3,18 @@
   // The key is meant to be public. While it is empty, the form does not send.
   const FORM_KEY = '18902c2a-5465-43da-aa91-f805381bed4d';
 
-  // The 40 flavours from the Soft Serves menu card: name and swirl colour.
+  // The flavours on offer (list from the client, 31 December 2026): name and swirl colour.
   const MENU = {
-    'Classics': [['Vanilla', '#fff1cf'], ['Butterscotch', '#e9a93f'], ['Strawberry', '#f27a9b'], ['Oreo', '#8d8a90'], ['Rose', '#f5a3b8'], ['Coconut Cream', '#fdf8ec']],
-    'Fruit': [['Mango', '#ffb21a'], ['Black Currant', '#6d4f8c'], ['Pineapple', '#ffdf5a'], ['Orange', '#ff9327'], ['Blueberry', '#4d4a94'], ['Green Banana', '#c3d56a'], ['Pink Guava', '#f58f8a'], ['Pina Colada', '#fbeb9c'], ['Mixed Fruit', '#ff8f6b'], ['Green Apple', '#8ecb4a'], ['Raspberry', '#d92f63'], ['Falsa Fruit', '#8e2f5c'], ['Cranberry', '#b81f3f'], ['Custard Apple', '#e8edc4']],
-    'Indian favourites': [['Plain Pista', '#a9cf78'], ['Kesar Pista', '#e6c63c'], ['Kala Khatta', '#4a1f3d'], ['Rajbhog', '#f4c65a'], ['Saffron', '#f7a51c'], ['Badam Pista', '#cbd394'], ['Kesar Badam', '#f3bd55'], ['Milk Masala', '#f0dcae'], ['Paan Masala', '#5fa655'], ['Mawa Rabdi', '#ecd2a0']],
+    'Classics': [['Vanilla', '#fff1cf'], ['Butterscotch', '#e9a93f'], ['Strawberry', '#f27a9b'], ['Oreo', '#8d8a90'], ['Rose', '#f5a3b8']],
+    'Fruit': [['Black Currant', '#6d4f8c'], ['Blueberry', '#4d4a94'], ['Pink Guava', '#f58f8a'], ['Pina Colada', '#fbeb9c'], ['Raspberry', '#d92f63'], ['Cranberry', '#b81f3f']],
+    'Indian favourites': [['Kesar Badam', '#f3bd55']],
     'Chocolate and coffee': [['Chocolate', '#7a4327'], ['Belgian Chocolate', '#54291a'], ['Swiss Chocolate', '#925a38'], ['Mocha', '#8a6248'], ['English Coffee', '#b08058'], ['Irish Coffee', '#a06a3c'], ['Cappuccino Coffee', '#c9a27c']],
     'Fun ones': [['Cotton Candy', '#f9b4dc'], ['Bubble Gum', '#6fc4ea'], ['Charcoal', '#37343b']],
   };
   const COLOUR = Object.fromEntries(Object.values(MENU).flat());
   const STARTERS = [
-    ['Charcoal', 'Black Currant', '#e6def0'], ['Orange', 'Vanilla', '#ffe2c4'], ['Blueberry', 'Vanilla', '#dfe0f5'],
-    ['English Coffee', 'Oreo', '#f3dfd6'], ['Kesar Pista', null, '#e9ecc0'],
+    ['Charcoal', 'Black Currant', '#e6def0'], ['Raspberry', 'Vanilla', '#fbd7e1'], ['Blueberry', 'Vanilla', '#dfe0f5'],
+    ['English Coffee', 'Oreo', '#f3dfd6'], ['Kesar Badam', null, '#fbe8c4'],
   ];
   const $ = id => document.getElementById(id);
   let max = 2;
@@ -78,6 +78,10 @@
     $('flavours').scrollIntoView();
   });
   render();
+
+  // The header is clear glass over the hero and light glass over the rest of the page.
+  const header = document.querySelector('header');
+  new IntersectionObserver(([e]) => header.classList.toggle('over', e.isIntersecting), { rootMargin: '-68px 0px 0px 0px' }).observe($('top'));
 
   const now = new Date();
   $('f-date').min = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(n => String(n).padStart(2, '0')).join('-');
